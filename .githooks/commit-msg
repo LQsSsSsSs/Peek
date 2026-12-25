@@ -1,0 +1,13 @@
+#!/bin/sh
+# Peek commit-msg 钩子：校验 Conventional Commits 与行为类提交的 spec 引用。
+set -eu
+ROOT="$(git rev-parse --show-toplevel 2>/dev/null || pwd)"
+cd "$ROOT"
+if [ -x ".venv/Scripts/python.exe" ]; then
+  PY=".venv/Scripts/python.exe"
+elif [ -x ".venv/bin/python" ]; then
+  PY=".venv/bin/python"
+else
+  PY="${PYTHON:-python}"
+fi
+exec "$PY" scripts/check_commit_msg.py "$@"

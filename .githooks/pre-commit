@@ -1,0 +1,13 @@
+#!/bin/sh
+# Peek pre-commit 钩子：提交前跑零依赖的 SDD/TDD 流程门禁。
+set -eu
+ROOT="$(git rev-parse --show-toplevel 2>/dev/null || pwd)"
+cd "$ROOT"
+if [ -x ".venv/Scripts/python.exe" ]; then
+  PY=".venv/Scripts/python.exe"
+elif [ -x ".venv/bin/python" ]; then
+  PY=".venv/bin/python"
+else
+  PY="${PYTHON:-python}"
+fi
+exec "$PY" scripts/check_flow.py "$@"

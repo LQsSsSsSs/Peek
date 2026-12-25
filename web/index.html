@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="auto">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Peek：只在本机运行的 AI 圈情报收纳柜。自动汇总大模型、工具、GitHub 开源与行业动态，保留原文出处。">
+  <title>今日速览 · Peek</title>
+  <link rel="icon" href="/static/img/favicon.svg" type="image/svg+xml">
+  <script>
+    try {
+      var peekTheme = localStorage.getItem('peek.theme');
+      if (peekTheme === 'light' || peekTheme === 'dark') document.documentElement.dataset.theme = peekTheme;
+    } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#view">跳到主要内容</a>
+
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="主导航">
+      <a class="brand" href="#" data-action="nav" data-view="feed" aria-label="Peek 首页">
+        <span class="brand-mark" aria-hidden="true">
+          <svg class="icon" viewBox="0 0 24 24"><use href="/static/img/icons.svg#i-eye"></use></svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">PEEK</span>
+          <span class="brand-sub">AI 情报站</span>
+        </span>
+      </a>
+
+      <div class="pixel-rule" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+
+      <nav class="nav" aria-label="视图">
+        <button class="nav-item is-active" type="button" data-action="nav" data-view="feed">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="/static/img/icons.svg#i-article"></use></svg>
+          <span class="nav-label">今日速览</span>
+
+        </button>
+        <button class="nav-item" type="button" data-action="nav" data-view="cabinet">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="/static/img/icons.svg#i-archive"></use></svg>
+          <span class="nav-label">收纳柜</span>
+
+        </button>
+        <button class="nav-item" type="button" data-action="nav" data-view="stars">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="/static/img/icons.svg#i-star"></use></svg>
+          <span class="nav-label">收藏夹</span>
+          <span class="nav-count" id="navStarCount">0</span>
+        </button>
+      </nav>
+
+      <section class="side-section" aria-label="按柜格浏览">
+        <div class="side-heading"><span>分类</span><span></span></div>
+        <div class="drawer-links" id="drawerLinks"></div>
+      </section>
+
+      <div class="side-spacer"></div>
+
+      <section class="source-card" aria-label="信源状态">
+        <div class="source-card-top">
+          <span class="pixel-label">信源状态</span>
+          <span class="health-dot status-idle" id="healthDot" aria-hidden="true"></span>
+        </div>
+        <div class="health-row">
+          <strong id="healthNumber">--/--</strong>
+          <span id="healthText">等待首次同步</span>
+        </div>
+        <div class="health-bar" id="healthBar" aria-hidden="true"></div>
+        <div class="source-card-foot">
+          <span id="lastSyncText">尚未同步</span>
+          <button class="text-btn" type="button" data-action="open-settings">信源</button>
+        </div>
+        <div class="translation-row" id="translationRow" title="标题与概述由公开翻译服务自动生成并缓存在本机；原文保留供核对">
+          <span class="translation-mark" aria-hidden="true">中</span>
+          <span class="translation-text" id="translationText">等待中文译制</span>
+          <strong class="translation-count" id="translationCount">--/--</strong>
+        </div>
+      </section>
+
+      <div class="theme-switch" role="group" aria-label="外观主题">
+        <span class="theme-caption">外观 <em id="themeLabel">跟随系统</em></span>
+        <div class="theme-options" id="themeOptions">
+          <button type="button" data-action="theme" data-theme-value="auto" aria-label="跟随系统" title="跟随系统">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="/static/img/icons.svg#i-monitor"></use></svg>
+          </button>
+          <button type="button" data-action="theme" data-theme-value="light" aria-label="浅色" title="浅色">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="/static/img/icons.svg#i-sun"></use></svg>
+          </button>
+          <button type="button" data-action="theme" data-theme-value="dark" aria-label="深色" title="深色">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="/static/img/icons.svg#i-moon"></use></svg>
+          </button>
+        </div>
+      </div>
+
+      
+    </aside>
+
+    <div class="main-wrap">
+      <header class="topbar">
+        <div class="topbar-inner">
+          <div class="topbar-title">
+            
+            <h1 id="topTitle">今日速览</h1>
+          </div>
+          <div class="topbar-actions">
+            <label class="searchbox" for="searchInput">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="/static/img/icons.svg#i-search"></use></svg>
+              <input id="searchInput" type="search" maxlength="80" autocomplete="off" spellcheck="false" placeholder="搜索中文标题、概述或标签…" aria-label="搜索资讯">
+              <button type="button" class="search-clear" id="searchClear" data-action="clear-search" aria-label="清空搜索" hidden>
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="/static/img/icons.svg#i-close"></use></svg>
+              </button>
+              <kbd>/</kbd>
+            </label>
+            <button class="btn btn-refresh" id="refreshBtn" type="button" data-action="refresh" title="立即从公开信源同步最新资讯">
+              <svg class="icon refresh-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="/static/img/icons.svg#i-reload"></use></svg>
+              <span id="refreshLabel">同步</span>
+            </button>
+            <button class="btn btn-icon-only" type="button" data-action="open-settings" aria-label="打开设置" title="设置">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="/static/img/icons.svg#i-settings"></use></svg>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <main class="main" id="view" tabindex="-1">
+        <div class="initial-loading" role="status">
+          <span class="pixel-spinner" aria-hidden="true"></span>
+          <span>正在打开档案柜…</span>
+        </div>
+      </main>
+
+      
+    </div>
+  </div>
+
+  <div id="overlayRoot"></div>
+  <div id="drawerRoot"></div>
+  <div id="toastRoot" class="toast-root" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- 主视觉：手绘像素档案柜 + 探头观察的眼睛（全部用 SVG 矩形构成，随主题变色） -->
+  <template id="heroArtTemplate">
+    <svg class="cabinet-art" viewBox="0 0 420 300" role="img" aria-label="一只像素风档案柜，四只抽屉收纳着模型、工具、开源与行业资讯，一只眼睛从柜顶探出来">
+      <defs>
+        <pattern id="artDots" width="8" height="8" patternUnits="userSpaceOnUse">
+          <rect x="0" y="0" width="2" height="2" fill="var(--bg-dots-strong)"></rect>
+        </pattern>
+        <pattern id="artDither" width="6" height="6" patternUnits="userSpaceOnUse">
+          <rect x="0" y="0" width="2" height="2" fill="var(--ink)"></rect>
+          <rect x="3" y="3" width="2" height="2" fill="var(--ink)"></rect>
+        </pattern>
+      </defs>
+
+      <!-- 地面网点与装饰像素 -->
+      <rect x="42" y="266" width="336" height="14" fill="url(#artDots)"></rect>
+      <path d="M34 96h10v4h-10zM30 100h18v4H30zM38 92h2v20h-2zM30 102h18v2H30z" fill="var(--ink)" opacity=".55"></path>
+      <path d="M386 138h8v4h-8zM384 142h12v4h-12zM388 134h4v20h-4zM384 144h12v2h-12z" fill="var(--ink)" opacity=".45"></path>
+      <rect x="54" y="58" width="6" height="6" fill="var(--ink)" opacity=".35"></rect>
+      <rect x="70" y="42" width="4" height="4" fill="var(--ink)" opacity=".35"></rect>
+      <rect x="392" y="202" width="6" height="6" fill="var(--ink)" opacity=".3"></rect>
+      <rect x="28" y="214" width="4" height="4" fill="var(--ink)" opacity=".3"></rect>
+
+      <!-- 左侧飞来的资讯卡片 -->
+      <g transform="translate(34 132) rotate(-6 34 42)">
+        <rect x="5" y="5" width="66" height="84" fill="var(--shadow)"></rect>
+        <rect x="0" y="0" width="66" height="84" fill="var(--surface)" stroke="var(--ink)" stroke-width="3"></rect>
+        <rect x="8" y="9" width="50" height="8" fill="var(--ink)"></rect>
+        <rect x="8" y="24" width="42" height="4" fill="var(--ink)"></rect>
+        <rect x="8" y="34" width="50" height="4" fill="var(--ink)" opacity=".55"></rect>
+        <rect x="8" y="44" width="34" height="4" fill="var(--ink)" opacity=".55"></rect>
+        <rect x="8" y="58" width="16" height="16" fill="url(#artDither)"></rect>
+        <rect x="30" y="60" width="26" height="4" fill="var(--ink)" opacity=".5"></rect>
+        <rect x="30" y="69" width="18" height="4" fill="var(--ink)" opacity=".5"></rect>
+      </g>
+
+      <!-- 柜顶露出的报纸 -->
+      <g>
+        <rect x="144" y="46" width="130" height="32" fill="var(--shadow)"></rect>
+        <rect x="140" y="40" width="130" height="32" fill="var(--bg)" stroke="var(--ink)" stroke-width="3"></rect>
+        <rect x="150" y="48" width="46" height="7" fill="var(--ink)"></rect>
+        <rect x="150" y="60" width="100" height="3" fill="var(--ink)" opacity=".55"></rect>
+        <rect x="150" y="66" width="72" height="3" fill="var(--ink)" opacity=".55"></rect>
+        <rect x="188" y="28" width="112" height="22" fill="var(--surface)" stroke="var(--ink)" stroke-width="3"></rect>
+        <rect x="198" y="35" width="34" height="7" fill="var(--ink)"></rect>
+        <rect x="240" y="36" width="48" height="3" fill="var(--ink)" opacity=".55"></rect>
+        <rect x="240" y="42" width="30" height="3" fill="var(--ink)" opacity=".55"></rect>
+      </g>
+
+      <!-- 柜体投影与柜脚 -->
+      <rect x="112" y="96" width="236" height="160" fill="var(--shadow)"></rect>
+      <rect x="112" y="250" width="20" height="12" fill="var(--ink)"></rect>
+      <rect x="304" y="250" width="20" height="12" fill="var(--ink)"></rect>
+      <rect x="100" y="262" width="44" height="4" fill="var(--ink)" opacity=".28"></rect>
+      <rect x="288" y="262" width="44" height="4" fill="var(--ink)" opacity=".28"></rect>
+
+      <!-- 柜体 -->
+      <rect x="96" y="84" width="236" height="166" fill="var(--surface)" stroke="var(--ink)" stroke-width="4"></rect>
+      <rect x="86" y="74" width="256" height="14" fill="var(--ink)"></rect>
+      <rect x="96" y="88" width="10" height="162" fill="var(--surface-2)"></rect>
+      <rect x="106" y="88" width="4" height="162" fill="var(--ink)" opacity=".18"></rect>
+
+      <!-- 四只抽屉：01 模型 / 02 工具 / 03 开源 / 04 行业 -->
+      <g class="drawer-unit">
+        <rect x="116" y="102" width="92" height="60" fill="var(--bg)" stroke="var(--ink)" stroke-width="3"></rect>
+        <rect x="134" y="112" width="56" height="12" fill="var(--ink)"></rect>
+        <rect x="146" y="115" width="32" height="6" fill="var(--bg)"></rect>
+        <rect x="166" y="146" width="32" height="6" fill="var(--ink)"></rect>
+        <rect x="124" y="140" width="12" height="8" fill="var(--ink)" opacity=".7"></rect>
+        <rect x="124" y="152" width="12" height="4" fill="var(--ink)" opacity=".3"></rect>
+      </g>
+      <g class="drawer-unit">
+        <rect x="220" y="102" width="92" height="60" fill="var(--bg)" stroke="var(--ink)" stroke-width="3"></rect>
+        <rect x="238" y="112" width="56" height="12" fill="var(--ink)"></rect>
+        <rect x="250" y="115" width="32" height="6" fill="var(--bg)"></rect>
+        <rect x="270" y="146" width="32" height="6" fill="var(--ink)"></rect>
+        <rect x="228" y="140" width="12" height="8" fill="var(--ink)" opacity=".7"></rect>
+        <rect x="228" y="152" width="12" height="4" fill="var(--ink)" opacity=".3"></rect>
+      </g>
+      <g class="drawer-unit">
+        <rect x="116" y="170" width="92" height="60" fill="var(--bg)" stroke="var(--ink)" stroke-width="3"></rect>
+        <rect x="134" y="180" width="56" height="12" fill="var(--ink)"></rect>
+        <rect x="146" y="183" width="32" height="6" fill="var(--bg)"></rect>
+        <rect x="166" y="214" width="32" height="6" fill="var(--ink)"></rect>
+        <rect x="124" y="208" width="12" height="8" fill="var(--ink)" opacity=".7"></rect>
+        <rect x="124" y="220" width="12" height="4" fill="var(--ink)" opacity=".3"></rect>
+      </g>
+      <g class="drawer-unit drawer-open">
+        <rect x="220" y="170" width="92" height="60" fill="var(--surface-2)" stroke="var(--ink)" stroke-width="3"></rect>
+        <rect x="238" y="180" width="56" height="12" fill="var(--ink)"></rect>
+        <rect x="250" y="183" width="32" height="6" fill="var(--surface-2)"></rect>
+        <rect x="270" y="214" width="32" height="6" fill="var(--ink)"></rect>
+        <rect x="228" y="208" width="12" height="8" fill="var(--ink)" opacity=".7"></rect>
+        <rect x="228" y="220" width="12" height="4" fill="var(--ink)" opacity=".3"></rect>
+        <!-- 半截露出的资讯纸条 -->
+        <rect x="244" y="188" width="56" height="18" fill="var(--surface)" stroke="var(--ink)" stroke-width="3"></rect>
+        <rect x="252" y="194" width="26" height="4" fill="var(--ink)"></rect>
+        <rect x="282" y="194" width="10" height="4" fill="var(--ink)" opacity=".45"></rect>
+      </g>
+      <rect x="106" y="94" width="6" height="6" fill="var(--ink)" opacity=".25"></rect>
+      <rect x="316" y="234" width="6" height="6" fill="var(--ink)" opacity=".25"></rect>
+
+      <!-- 柜顶探出的像素眼睛 -->
+      <g class="peek-eye">
+        <path d="M282 34h36v-6h18v6h18v8h12v10h8v18h-8v10h-12v8h-18v6h-36v-6h-18v-8h-12V70h-8V52h8v-8h12v-10z" fill="var(--surface)" stroke="var(--ink)" stroke-width="4" stroke-linejoin="miter"></path>
+        <rect x="308" y="44" width="24" height="34" fill="var(--ink)"></rect>
+        <rect x="314" y="50" width="8" height="8" fill="var(--surface)"></rect>
+        <rect x="326" y="66" width="4" height="4" fill="var(--surface)" opacity=".6"></rect>
+      </g>
+      <!-- 视线小像素 -->
+      <rect x="384" y="60" width="10" height="4" fill="var(--ink)"></rect>
+      <rect x="398" y="52" width="4" height="10" fill="var(--ink)"></rect>
+      <rect x="392" y="76" width="6" height="6" fill="var(--ink)" opacity=".45"></rect>
+
+      <!-- 四个小标签 -->
+      <g font-family="'Fusion Pixel 12px Proportional SC', sans-serif" font-size="11" fill="var(--ink)" text-anchor="middle">
+        <text x="162" y="158">模型</text>
+        <text x="266" y="158">工具</text>
+        <text x="162" y="226">开源</text>
+        <text x="266" y="226">行业</text>
+      </g>
+    </svg>
+  </template>
+
+  <noscript>
+    <div class="noscript">Peek 需要启用 JavaScript 才能打开本机档案柜。</div>
+  </noscript>
+  <script type="module" src="/static/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+# 提交信息模板（git config --local commit.template .gitmessage）
+# 标题：<type>(<scope>): <中文摘要>，不超过 72 字符
+# type：feat fix docs refactor test chore perf build ci revert
+# 行为类提交（feat/fix/refactor/perf）和破坏性变更（!）必须在正文写：
+# Refs: specs/NNNN-slug
+#
+# 正文说明：为什么改、改了什么、影响面；测试结果可贴在正文或 plan.md。
+
+<type>(<scope>): <中文摘要>
+
+Refs: specs/NNNN-slug

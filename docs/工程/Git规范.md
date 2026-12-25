@@ -4,12 +4,20 @@
 
 ## 1. 仓库初始化与本地配置
 
-首次克隆后（或重建 `.git` 后）在仓库根目录执行：
+从零新建仓库时在仓库根目录执行：
 
 ```powershell
 git init -b main
 git config --local core.hooksPath .githooks
 git config --local commit.template .gitmessage
+```
+
+已有克隆仓库（或已执行过 `git init`）时，无需再次 `git init`，只需启用本地钩子与提交模板：
+
+```powershell
+git config --local core.hooksPath .githooks
+git config --local commit.template .gitmessage
+git hook run pre-commit
 ```
 
 - 默认分支固定为 `main`；不再使用 `master`。

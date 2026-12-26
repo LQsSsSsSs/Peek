@@ -113,3 +113,4 @@ updated: 2026-12-25
 | 0004 | [0004-local-snapshot](0004-local-snapshot/spec.md) · [计划](0004-local-snapshot/plan.md) | done | 离线手动备份恢复 |
 | 0005 | [0005-ui-regression](0005-ui-regression/spec.md) · [计划](0005-ui-regression/plan.md) | done | 浏览器回归与设计预算 |
 | 0006 | [知识库导航](0006-knowledge-navigation/spec.md) · [计划](0006-knowledge-navigation/plan.md) | done | 精简入口并验证离线链接 |
+| 0007 | [仓库展示](0007-readme/spec.md) · [计划](0007-readme/plan.md) | done | GitHub 首页与示例截图 |

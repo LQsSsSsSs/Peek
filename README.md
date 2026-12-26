@@ -61,7 +61,7 @@ python run.py --data-dir ./my-peek # 指定数据目录（默认 ./data/，隔�
 
 ## 二、怎么做验证
 
-### 1. 自动化测试（132 个用例，不需要联网）
+### 1. 自动化测试（139 个用例，不需要联网）
 
 ```bash
 cd Peek
@@ -87,6 +87,7 @@ cd Peek
 | `tests/test_api.py` | 21 | 健康检查、静态资源、安全响应头、bootstrap（含 `translation` 译制统计）、查询参数校验、严格布尔/整数、收藏、设置与调大范围触发补抓、简报、导出（含译文）、补译接口 |
 | `tests/test_scripts.py` | 3 | `build_seed.py --db` 不污染原库、`--limit`/元数据、内置快照有效性 |
 | `tests/test_check_flow.py` | 8 | 知识库必备文件与模板、工作流文档关键内容、门禁正确路径/缺 plan/AC 未映射/active 缺测试或红记录/非法命名与状态/ADR 缺章节/当前仓库集成 |
+| `tests/test_delivery.py` | 7 | 交付、备份恢复、浏览器夹具、设计预算和规格引用 |
 | `tests/test_git_workflow.py` | 7 | 提交信息规范（合法提交、非法 type/摘要/超长标题、行为类必带 spec 引用、chore/docs 免引用）、钩子与属性/忽略配置、Git 规范文档与索引、门禁集成、仓库初始化与运行时文件不入库 |
 
 ### 2. 真实启动检查
@@ -121,7 +122,7 @@ curl http://127.0.0.1:8765/api/health
 - 部署目录：`D:\Codebase\Peek`；`start.bat` 首次运行约 18 秒完成“发现 `D:\Path\anaconda3\python.exe`（Python 3.13.5）→ 创建项目内 `.venv` → 安装 19 个应用依赖 → 启动服务并返回健康检查”，未向系统 Python 写入任何包。
 - 二次运行 `start.bat` 约 3.6 秒就绪：`.venv` 校验通过且依赖指纹一致，跳过 pip 安装，复用 `data\peek.db` 中已有的实时资讯（部署时为 197 条，随后同步更新为 205 条）。
 - 隔离核对：`.venv\pyvenv.cfg` 为 `include-system-site-packages = false`；`.venv` 共 28.78 MB（19 个应用包 + pip）；基础 Anaconda `site-packages` 目录数保持 758、`fastapi` / `uvicorn` 仍未安装，用户 pip 缓存文件数与字节数不变。
-- 旧版功能核对：本机单元测试全部通过（当时 **115 个**，翻译增量前 89 个、翻译实现后 113 个、补充两处评审修复后 115 个；当前基线 132 个，见第二节）；`/`、`/static/*`、`/api/items`、`/api/digest`、`/api/export`、收藏开关与严格布尔校验（非法值返回 422）均正常；用独立临时配置的无头 Chrome 在 1440×900 下截图，页面渲染正常（系统深色主题生效），侧栏显示 `LOCAL ONLY`。
+- 旧版功能核对：本机单元测试全部通过（当时 **115 个**，翻译增量前 89 个、翻译实现后 113 个、补充两处评审修复后 115 个；当前基线 139 个，见第二节）；`/`、`/static/*`、`/api/items`、`/api/digest`、`/api/export`、收藏开关与严格布尔校验（非法值返回 422）均正常；用独立临时配置的无头 Chrome 在 1440×900 下截图，页面渲染正常（系统深色主题生效），侧栏显示 `LOCAL ONLY`。
 - 真实同步：启动自动同步耗时 8.3 秒，15/16 信源成功，写入 197 条实时资讯（快照清零）；`huggingface.co` 在当前网络直连超时（curl 约 21 秒无法建立连接），界面按设计显示“15/16 · 1 个信源待恢复”，下一轮会自动重试。
 
 ### 5. 中文译制功能验证记录（2026-12-23）
@@ -329,7 +330,7 @@ curl http://127.0.0.1:8765/api/health
 | 第一轮（架构与选型） | digest 仍输出“摘要：”字段与旧测试不符，改为中文标题/原题/概述；本地摘要过短或为 `点击查看原文>` 占位符时仍被当作概述，调整为先判中文再判长度并过滤占位词；只有 URL/空摘要时新增不编造事实的来源模板 |
 | 第二轮（正确性与边界） | 译文缓存可能贴到已更新内容上，`save_translation` 增加标题/摘要快照校验，合并更新变更时清空译文重回 `pending`；`_clip_source` 截断加省略号后超出 1 字，改为 `limit - 1`；`_mymemory` 对非对象 JSON、非数字 `responseStatus` 可能抛未捕获异常，统一转为 `TranslationError`；翻译服务持续失败时后台队列会立即重跑下一批，新增 5s→300s 指数退避并在刷新/补译时提前唤醒；测试遗留线程本地 SQLite 连接未关闭导致 Windows 临时库占用，`ApiTestCase.tearDown` 统一关闭 |
 
-补充修复后测试从 113 增加到 **115 个，全部通过**（后续新增知识库与 Git 工作流测试，当前基线 132 个，见第二节）；本机 205 条实时资讯已全部译完并写入 `data/peek.db`，未新增依赖或许可证风险，详见 `docs/评审记录.md`。
+补充修复后测试从 113 增加到 **115 个，全部通过**（后续新增知识库与 Git 工作流测试，当前基线 139 个，见第二节）；本机 205 条实时资讯已全部译完并写入 `data/peek.db`，未新增依赖或许可证风险，详见 `docs/评审记录.md`。
 
 ---
 
@@ -369,7 +370,7 @@ Peek/
 │   ├── js/app.js              # 原生 ES Modules 状态与全部交互
 │   ├── assets/fonts/          # Fusion Pixel 12px、Press Start 2P 与许可证
 │   └── img/                   # icons.svg（Pixelarticons 符号表）、favicon.svg
-├── tests/                     # 117 个 unittest 用例（不联网）
+├── tests/                     # 139 个 unittest 用例（不联网）
 └── .gitignore
 ```
 
@@ -460,7 +461,7 @@ TranslationManager（刷新完成回调 / 启动 / 手动补译时唤醒）
 | 数据只存在本机 | ✅ | SQLite 位于 `data/peek.db`（含译文缓存）；服务只监听 `127.0.0.1`；无远程数据库/无遥测；导出文件由浏览器本地下载。翻译时只向公开翻译接口发送待译标题/摘要文本（不发送路径、账号、收藏或整库），可用 `PEEK_DISABLE_TRANSLATION=1` 关闭，详见隐私小节 |
 | 黑白灰、复古像素、跟随系统、Apple 式克制 | ✅ | CSS 变量双主题；`html[data-theme=auto]` 使用 `prefers-color-scheme`（深色实测 body 背景 `rgb(13,13,12)`）；浅色暖纸底 `rgb(241,239,232)`；留白与层级清晰 |
 | 本地小工具，自己在本地打开 | ✅ | Windows 双击 `start.bat`（本机实测首次 18 秒就绪、二次 3.6 秒就绪）、macOS/Linux `./start.sh` 或 `python run.py`；数据与虚拟环境都在项目目录内；自动打开 `127.0.0.1:8765` |
-| 中文回复、代码中文注释、无 TODO/省略 | ✅ | 全部模块与测试注释为中文；关键逻辑无省略与 TODO；当前 **132 个** unittest 全部通过，`node --check web/js/app.js` 通过，`scripts/check_flow.py` 通过 |
+| 中文回复、代码中文注释、无 TODO/省略 | ✅ | 全部模块与测试注释为中文；关键逻辑无省略与 TODO；当前 **139 个** unittest 全部通过，`node --check web/js/app.js` 通过，`scripts/check_flow.py` 通过 |
 | 先调研、候选对比、不重复造轮子、两轮评审 | ✅ | 本文第五节（含中文翻译选型）+ `docs/评审记录.md`（含中文翻译补充两轮复检）；两轮均回答两个必答问题并完成修正 |
 
 ### 自查时的已知限制（如实说明）
@@ -480,3 +481,5 @@ TranslationManager（刷新完成回调 / 启动 / 手动补译时唤醒）
 - Peek 自身代码：**MIT**（见 `LICENSE`）。
 - 前端像素字体与图标：Fusion Pixel（OFL-1.1，TakWolf）、Press Start 2P（OFL-1.1）、Pixelarticons（MIT，Gerrit Halfmann），许可证随文件附带。
 - 感谢 FastAPI、Uvicorn、httpx、feedparser、Pydantic、Starlette 等开源项目；感谢 [Horizon](https://github.com/Thysrael/Horizon) 提供多源情报流的工作流思路。详细声明见 [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md)。
+
+[本机备份与恢复](docs/工程/工作流.md#本机手动备份) · [交付门禁与设计预算](docs/工程/设计与性能.md)

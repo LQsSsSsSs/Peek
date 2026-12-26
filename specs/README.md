@@ -108,3 +108,7 @@ updated: 2026-12-25
 | 编号 | 目录 | 状态 | 说明 |
 |---|---|---|---|
 | 0001 | `0001-knowledge-base-workflow/` | done | 搭建同仓库知识库与 SDD/TDD 流程门禁 |
+| 0002 | `0002-git-workflow-and-hooks/` | done | Git 钩子与初始化 |
+| 0003 | `0003-delivery/` | done | 分支兼容、统一门禁与远程 |
+| 0004 | `0004-local-snapshot/` | done | 离线手动备份恢复 |
+| 0005 | `0005-ui-regression/` | done | 浏览器回归与设计预算 |

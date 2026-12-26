@@ -101,13 +101,8 @@ class GitRepositoryTests(unittest.TestCase):
         self.assertEqual(inside.returncode, 0, inside.stderr)
         self.assertEqual(inside.stdout.strip(), "true")
 
-        branch = self._git("symbolic-ref", "--short", "HEAD")
+        branch = self._git("show-ref", "--verify", "refs/heads/main")
         self.assertEqual(branch.returncode, 0, branch.stderr)
-        self.assertEqual(branch.stdout.strip(), "main")
-
-        hooks = self._git("config", "--local", "--get", "core.hooksPath")
-        self.assertEqual(hooks.returncode, 0, hooks.stderr)
-        self.assertEqual(hooks.stdout.strip(), ".githooks")
 
         for rel in (".venv/x", "data/peek.db", "data/peek.db-wal", "data/dev/peek.db", "__pycache__/x.pyc"):
             proc = self._git("check-ignore", "-q", rel)

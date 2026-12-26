@@ -1,6 +1,6 @@
 # Git 规范（Trunk-Based + Conventional Commits + 本地质量门禁）
 
-> 这份规范是 `docs/工程/工作流.md` 的版本控制落地部分。目标：单机长期开发也能让每次提交都能回溯到 spec、验收标准和测试，同时不引入远程服务或额外依赖。
+> 这份规范是 `docs/工程/工作流.md` 的版本控制落地部分。目标：单机长期开发也能让每次提交都能回溯到 spec、验收标准和测试，产品运行不依赖 GitHub，交付验证使用本机浏览器。
 
 ## 1. 仓库初始化与本地配置
 
@@ -129,7 +129,7 @@ git tag -a v1.0.0 -m "Peek 1.0.0 本地资讯收纳柜"
 git tag --list
 ```
 
-- 当前仓库无远程；标签仅存在本机。需要远端备份或 CI 时先立 spec 与 ADR，再启用分支保护与必需检查。
+- origin 指向 https://github.com/LQsSsSsSs/Peek.git，标签另行推送。需要远端备份或 CI 时先立 spec 与 ADR，再启用分支保护与必需检查。
 - 回滚优先用 `git revert <commit>` 生成反向提交，保留历史可追溯；不要对 `main` 做 `reset --hard` 强推。数据文件不在版本控制内，数据库备份由用户自行负责。
 
 ## 7. AI 编码助手的提交流程
@@ -145,4 +145,7 @@ git tag --list
 
 - 这份规范本身受 SDD 约束：改规则先建 spec、补 `tests/test_git_workflow.py` 失败用例，再改 `scripts/check_commit_msg.py`、`.githooks/` 与本文档。
 - 不引入第三方提交校验框架（如 commitlint、pre-commit），因为当前本地单机场景用标准库脚本 + 原生 Git 钩子即可覆盖，避免新增 Node/Python 依赖；若要引入，先写 ADR 说明现有能力为何不够。
-- 远程托管、CI、签名提交、分支保护等能力当前未启用，等出现多人协作或跨机需求时再按 ADR 评估。
+- 远端 CI、签名提交、分支保护等能力当前未启用，等出现多人协作或跨机需求时再按 ADR 评估。
+
+## 主干推送
+pre-push 仅允许当前干净 HEAD 推送到 main，并执行 scripts/verify.py。commit-msg 对所有规范引用检查 spec.md 是否存在。克隆后仍需启用本地钩子。分支测试验证 main 引用存在，不要求当前检出 main。本地门禁不能替代远端保护。

@@ -75,6 +75,10 @@ def validate_commit_message(message: str) -> list[str]:
         errors.append(f"提交标题过长：{len(header)} 字符，上限 {MAX_HEADER_LENGTH}")
 
     body = "\n".join(lines[1:])
+    for ref in SPEC_REF_RE.finditer(body):
+        slug = ref.group("spec")
+        if not (Path(__file__).resolve().parents[1] / "specs" / slug / "spec.md").is_file():
+            errors.append(f"引用的规格不存在：{slug}")
     needs_spec = commit_type in BEHAVIOR_TYPES or breaking
     if needs_spec and not SPEC_REF_RE.search(body):
         errors.append(

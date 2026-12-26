@@ -22,6 +22,12 @@ class DocsTests(unittest.TestCase):
         self.assertIn("PEEK_DISABLE_TRANSLATION", text)
         self.assertIn(ROOT / "docs/README.md", set(links(page)))
         self.assertIn("备份", text)
+        for name in ("start.bat", "./start.sh"):
+            self.assertIn(name, text)
+        self.assertIn(ROOT / "LICENSE", set(links(page)))
+        preview = ROOT / "docs/screenshots/peek-preview.png"
+        self.assertIn(preview, set(links(page)))
+        self.assertTrue(preview.is_file())
 
     def test_links(self):
         docs = ROOT / "docs"

@@ -13,7 +13,7 @@ Peek 是一个**只在本机运行**的 AI 圈资讯收纳柜：16 个信源定�
 - 技术栈：Python 3.11+ · FastAPI · Uvicorn · httpx · feedparser · 标准库 `sqlite3` · 原生 ES Modules 前端（无构建链）
 - 进程模型：单进程，只监听 `127.0.0.1:8765`
 - 持久化：`data/peek.db`（SQLite WAL），无任何远程存储
-- 当前规模：约 4300 行 Python / 约 1900 行前端 / 139 个自动化用例
+- 知识库入口：[按任务查阅文档](docs/README.md)
 
 ---
 
@@ -88,7 +88,7 @@ git hook run pre-commit
 | `scripts/check_commit_msg.py` | 校验 Conventional Commits 与行为类提交的 `Refs: specs/...` | 改规则先改 Git 规范与 `tests/test_git_workflow.py` |
 | `.githooks/` | `pre-commit` 跑流程门禁，`commit-msg` 校验提交信息 | 由 `core.hooksPath` 指向；不绕过、不私改 |
 | `docs/工程/Git规范.md` | 分支、提交、钩子、版本标签与回滚规范 | 任何提交/建分支/打标签前先读 |
-| `tests/` | 11 个测试文件 + `helpers.py` 夹具 | 每个模块一份，命名对应 |
+| `tests/` | 按模块组织的测试文件 + `helpers.py` 夹具 | 每个模块一份，命名对应 |
 
 ---
 
@@ -117,7 +117,7 @@ git hook run pre-commit
 - [ ] 有对应 spec，且 spec 里每条 `AC-n` 都能在 `plan.md` 找到对应用例，用例已实现并通过
 - [ ] 提交序列体现**先红后绿**（失败测试的报错信息，或至少在 PR/记录里贴过一次红）
 - [ ] `scripts/check_flow.py` 通过，未使用 `--no-verify` 绕过钩子（紧急情况已在提交正文说明）
-- [ ] 全量用例通过（当前基线 139 个，只增不减；减少必须说明原因）
+- [ ] 全量用例通过（当前基线 141 个，只增不减；减少必须说明原因）
 - [ ] 受影响文档已同步：`数据模型` / `API契约` / `术语表` / `系统总览`
 - [ ] 若产生新的技术取舍，`docs/决策/` 下已新增 ADR，并在 spec 中链接
 - [ ] 提交信息符合 `docs/工程/Git规范.md`：Conventional Commits 标题，行为类提交带 `Refs: specs/NNNN-slug`

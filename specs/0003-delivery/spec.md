@@ -1,7 +1,7 @@
 ---
 id: 0003
 title: 分支与统一交付门禁
-status: active
+status: done
 created: 2026-12-26
 updated: 2026-12-26
 ---

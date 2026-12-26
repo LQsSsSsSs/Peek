@@ -10,3 +10,8 @@ data/peek.db-shm
 data/dev/
 docs/_tmp/
 *.log
+backups/
+*.db
+*.db-*
+*.sqlite*
+.env

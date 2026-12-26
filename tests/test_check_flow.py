@@ -148,7 +148,7 @@ class CheckFlowGateTests(unittest.TestCase):
             errors = "\n".join(check_flow.check_repo(repo).errors)
             self.assertIn("缺少 plan.md", errors)
             proc = subprocess.run(
-                [sys.executable, str(ROOT / "scripts/check_flow.py"), "--root", str(repo)],
+                [sys.executable, "-X", "utf8", str(ROOT / "scripts/check_flow.py"), "--root", str(repo)],
                 cwd=str(ROOT),
                 capture_output=True,
                 text=True,
@@ -209,7 +209,7 @@ class CheckFlowGateTests(unittest.TestCase):
 
     def test_current_repo_passes_gate(self):
         proc = subprocess.run(
-            [sys.executable, str(ROOT / "scripts/check_flow.py")],
+            [sys.executable, "-X", "utf8", str(ROOT / "scripts/check_flow.py")],
             cwd=str(ROOT),
             capture_output=True,
             text=True,

@@ -1,7 +1,7 @@
 ---
 id: 0005
 title: 前端离线回归与设计预算
-status: active
+status: done
 created: 2026-12-26
 updated: 2026-12-26
 ---

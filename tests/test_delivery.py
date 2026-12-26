@@ -32,7 +32,7 @@ class DeliveryTests(unittest.TestCase):
             db = Database(root / "source.db", seed_path=root / "none")
             db.init()
             try:
-                db.save_settings({"default_window": "168h"})
+                db.save_settings({**db.get_settings(), "default_window": "168h"})
                 backup = copy_db(root / "source.db", root / "backup")
                 restored = copy_db(backup, root / "restore")
                 with self.assertRaises(FileExistsError):

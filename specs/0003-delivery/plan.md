@@ -7,7 +7,7 @@
 
 ## 红绿记录
 - 红：python -m unittest tests.test_delivery tests.test_git_workflow tests.test_check_flow 返回 5 failures, 5 errors。分支被误判、中文解码失败、无效引用及索引断言失败，verify、snapshot、check_ui 模块和设计文档不存在。
-- 绿：待填写
+- 绿：python scripts/verify.py 全量 139 项通过（24.929s），浏览器两组搜索 P95 均为 0.60 ms，流程门禁通过。
 ## 实施步骤
 先跑目标测试，再实现命令、同步文档、运行全量门禁。
 ## 风险与回滚

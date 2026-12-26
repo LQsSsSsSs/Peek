@@ -1,7 +1,7 @@
 ---
 id: 0004
 title: 本机手动备份与恢复
-status: active
+status: done
 created: 2026-12-26
 updated: 2026-12-26
 ---

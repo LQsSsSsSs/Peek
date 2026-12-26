@@ -107,8 +107,9 @@ updated: 2026-12-25
 
 | 编号 | 目录 | 状态 | 说明 |
 |---|---|---|---|
-| 0001 | `0001-knowledge-base-workflow/` | done | 搭建同仓库知识库与 SDD/TDD 流程门禁 |
-| 0002 | `0002-git-workflow-and-hooks/` | done | Git 钩子与初始化 |
-| 0003 | `0003-delivery/` | done | 分支兼容、统一门禁与远程 |
-| 0004 | `0004-local-snapshot/` | done | 离线手动备份恢复 |
-| 0005 | `0005-ui-regression/` | done | 浏览器回归与设计预算 |
+| 0001 | [0001-knowledge-base-workflow](0001-knowledge-base-workflow/spec.md) · [计划](0001-knowledge-base-workflow/plan.md) | done | 搭建同仓库知识库与 SDD/TDD 流程门禁 |
+| 0002 | [0002-git-workflow-and-hooks](0002-git-workflow-and-hooks/spec.md) · [计划](0002-git-workflow-and-hooks/plan.md) | done | Git 钩子与初始化 |
+| 0003 | [0003-delivery](0003-delivery/spec.md) · [计划](0003-delivery/plan.md) | done | 分支兼容、统一门禁与远程 |
+| 0004 | [0004-local-snapshot](0004-local-snapshot/spec.md) · [计划](0004-local-snapshot/plan.md) | done | 离线手动备份恢复 |
+| 0005 | [0005-ui-regression](0005-ui-regression/spec.md) · [计划](0005-ui-regression/plan.md) | done | 浏览器回归与设计预算 |
+| 0006 | [知识库导航](0006-knowledge-navigation/spec.md) · [计划](0006-knowledge-navigation/plan.md) | done | 精简入口并验证离线链接 |
